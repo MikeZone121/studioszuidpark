@@ -34,13 +34,12 @@ export default function Home() {
               Studentenwoningen aan het Zuidpark
             </h1>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-white/75">
-              Wij verhuren aan studenten:{" "}
+              In dit pand aan de Sint-Lievenspoortstraat verhuren we{" "}
               <strong className="font-semibold text-white">8 studio&apos;s</strong>,{" "}
               <strong className="font-semibold text-white">4 duplexen</strong> en{" "}
-              <strong className="font-semibold text-white">1 appartement</strong> in een goed
-              onderhouden pand nabij het Zuidpark, op wandelafstand van het openbaar vervoer, de
-              hogescholen en het stadscentrum. Er is ook een fietsenruimte in de garage. Komt er
-              een plek vrij, dan vind je ze hier.
+              <strong className="font-semibold text-white">1 appartement</strong> aan studenten.
+              Het Zuidpark ligt om de hoek, het openbaar vervoer en de hogescholen op
+              wandelafstand. In de garage is een fietsenruimte.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -48,31 +47,28 @@ export default function Home() {
                 href="#aanbod"
                 className="rounded-sm bg-brand px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-dark"
               >
-                Bekijk wat vrijkomt
+                Bekijk de woningen
               </a>
               <a
                 href="#contact"
                 className="rounded-sm border border-white/25 px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-white hover:bg-white/5"
               >
-                Meer info
+                Stel een vraag
               </a>
             </div>
 
-            <dl className="mt-12 flex gap-10">
+            <ul className="mt-12 flex gap-10">
               {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd>
-                    <span className="font-display text-4xl font-bold text-brand">
-                      {stat.value}
-                    </span>
-                    <span className="mt-1 block text-xs uppercase tracking-[0.14em] text-white/55">
-                      {stat.label}
-                    </span>
-                  </dd>
-                </div>
+                <li key={stat.label}>
+                  <span className="font-display text-4xl font-bold text-brand">
+                    {stat.value}
+                  </span>
+                  <span className="mt-1 block text-xs uppercase tracking-[0.14em] text-white/55">
+                    {stat.label}
+                  </span>
+                </li>
               ))}
-            </dl>
+            </ul>
           </Reveal>
 
           <Reveal delay={140} className="lg:justify-self-end">
@@ -114,15 +110,13 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-              Voor studenten
+              Het pand
             </p>
-            <h2 className="display-title mt-3 text-4xl text-ink sm:text-5xl">
-              Te huur voor studenten
-            </h2>
+            <h2 className="display-title mt-3 text-4xl text-ink sm:text-5xl">De woningen</h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">
-              Komt er een plek vrij in het pand, dan verhuren we die aan studenten en pas
-              afgestudeerden. Hieronder vind je de studio&apos;s, duplexen en het appartement
-              die we verhuren.
+              Hieronder staat per type wat je mag verwachten, met foto&apos;s. We houden op deze
+              site niet bij wat vrij is. Meestal is alles verhuurd. Wil je weten of er iets
+              vrijkomt, neem dan contact op.
             </p>
           </Reveal>
 

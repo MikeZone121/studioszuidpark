@@ -28,18 +28,12 @@ export const units: Unit[] = [
     slug: "studio",
     nav: "Studio",
     title: "Studio",
-    tagline: "28 m² met eigen keuken en badkamer",
+    tagline: "Eigen keuken en badkamer",
     description:
-      "Studio van 28 m² met privé keuken en badkamer, te huur aan studenten. Ideaal als je graag dicht bij de hogescholen en het stadscentrum woont.",
+      "Een studio van 28 m² met een eigen keuken en badkamer. Er zijn er acht in het pand.",
     surface: "28 m²",
     count: "8 studio's",
-    features: [
-      "Privé keuken",
-      "Privé badkamer",
-      "Volledig ingericht",
-      "Fietsenruimte in de garage",
-      "Ideaal voor studenten",
-    ],
+    features: ["Eigen keuken", "Eigen badkamer", "Ingericht", "Fietsenruimte in de garage"],
     cover: "/images/living4.jpg",
     gallery: [
       { src: "/images/living4.jpg", alt: "Leefruimte van de studio met zithoek" },
@@ -57,16 +51,16 @@ export const units: Unit[] = [
     slug: "duplex",
     nav: "Duplex",
     title: "Duplex",
-    tagline: "42 m² mezzanine met eigen keuken en badkamer",
+    tagline: "Twee niveaus, slaapruimte op de mezzanine",
     description:
-      "Mezzanine duplex van 42 m² met privé keuken en badkamer, te huur aan studenten. Ideaal als je als student wat meer ruimte zoekt.",
+      "Een duplex van 42 m² over twee niveaus, met een eigen keuken en badkamer. De slaapruimte ligt op de mezzanine. Er zijn er vier in het pand.",
     surface: "42 m²",
     count: "4 duplexen",
     features: [
-      "Mezzanine over twee niveaus",
-      "Privé keuken",
-      "Privé badkamer",
-      "Aparte slaapverdieping",
+      "Twee niveaus",
+      "Slaapruimte op de mezzanine",
+      "Eigen keuken",
+      "Eigen badkamer",
       "Fietsenruimte in de garage",
     ],
     cover: "/images/living-2.jpg",
@@ -88,9 +82,9 @@ export const units: Unit[] = [
     slug: "appartement",
     nav: "Appartement",
     title: "Appartement",
-    tagline: "± 100 m² op het gelijkvloers met 2 slaapkamers",
+    tagline: "Gelijkvloers, met 2 slaapkamers",
     description:
-      "Appartement van ongeveer 100 m² op het gelijkvloers met 2 slaapkamers, vernieuwde badkamer, open keuken en een klein terras. Te huur aan studenten, bijvoorbeeld om samen te delen.",
+      "Een appartement van ongeveer 100 m² op het gelijkvloers, met 2 slaapkamers, een vernieuwde badkamer, een open keuken en een klein terras. Er is er één in het pand.",
     surface: "± 100 m²",
     count: "1 appartement",
     features: [
@@ -99,7 +93,6 @@ export const units: Unit[] = [
       "Open keuken",
       "Klein terras",
       "Gelijkvloers, geen trappen",
-      "Te delen door 2 studenten",
     ],
     cover: "/images/living-1.jpg",
     gallery: [
@@ -119,19 +112,19 @@ export const unitBySlug = (slug: string) => units.find((u) => u.slug === slug);
 
 export const highlights = [
   {
-    title: "Vlak bij het Zuidpark",
-    body: "Rustig studeren aan de rand van het park, met het Gentse stadscentrum op wandelafstand.",
+    title: "Naast het Zuidpark",
+    body: "Het park ligt om de hoek en het stadscentrum op wandelafstand.",
   },
   {
-    title: "Vlot naar de les",
-    body: "Tram- en bushaltes en het Zuid liggen op enkele minuten stappen van de voordeur, de hogescholen zijn snel bereikbaar.",
+    title: "Openbaar vervoer dichtbij",
+    body: "De tram- en bushaltes aan het Zuid liggen op enkele minuten stappen.",
   },
   {
     title: "Fietsenruimte in de garage",
-    body: "Je studentenfiets staat droog en veilig binnen, in de afgesloten garage van het pand.",
+    body: "In de garage is plaats om je fiets binnen te zetten.",
   },
   {
     title: "Goed onderhouden pand",
-    body: "Een verzorgd gebouw dat van nabij wordt opgevolgd, met korte lijnen bij vragen van huurders en ouders.",
+    body: "Vragen stel je rechtstreeks, per telefoon of mail. Er zit geen makelaar tussen.",
   },
 ];

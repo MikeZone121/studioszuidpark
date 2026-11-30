@@ -83,7 +83,7 @@ export default function Header() {
             to="/#contact"
             className="rounded-sm bg-brand px-5 py-2.5 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-dark"
           >
-            Huren
+            Stel een vraag
           </Link>
         </nav>
 
@@ -137,7 +137,7 @@ export default function Header() {
             onClick={closeMenu}
             className="mt-5 rounded-sm bg-brand px-5 py-3 text-center text-sm font-semibold uppercase tracking-[0.12em] text-white"
           >
-            Huren
+            Stel een vraag
           </Link>
         </nav>
       </div>

@@ -14,18 +14,17 @@ export default function Footer() {
             </span>
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            Studio&apos;s, duplexen en een appartement te huur voor studenten, vlak bij het
-            Zuidpark in Gent.
+            Studentenwoningen aan de Sint-Lievenspoortstraat in Gent, vlak bij het Zuidpark.
           </p>
         </div>
 
         <nav aria-label="Footernavigatie">
-          <h2 className="display-title text-sm text-white">Te huur</h2>
+          <h2 className="display-title text-sm text-white">De woningen</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             {units.map((u) => (
               <li key={u.slug}>
                 <Link to={`/${u.slug}`} className="transition-colors hover:text-white">
-                  {u.nav} — {u.surface}
+                  {u.nav} ({u.surface})
                 </Link>
               </li>
             ))}
@@ -69,7 +68,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-6xl px-5 py-6 text-xs sm:px-8">
-          © {YEAR} Studio&apos;s Zuidpark — Gent
+          © {YEAR} Studio&apos;s Zuidpark, Gent
         </p>
       </div>
     </footer>

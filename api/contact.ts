@@ -20,7 +20,7 @@ const FIELD_LABELS: Record<string, string> = {
   voornaam: "Voornaam",
   email: "E-mail",
   telefoon: "Telefoon",
-  interesse: "Interesse",
+  interesse: "Woning",
   bericht: "Bericht",
 };
 
@@ -99,7 +99,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const html = `
     <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1b1b1b">
-      <h2 style="margin:0 0 16px;color:#d80303">Nieuwe aanvraag via studioszuidpark.be</h2>
+      <h2 style="margin:0 0 16px;color:#d80303">Nieuw bericht via studioszuidpark.be</h2>
       <table cellpadding="6" cellspacing="0" style="border-collapse:collapse">
         ${fields
           .map(
@@ -129,7 +129,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         sender: { email: from, name: process.env.CONTACT_FROM_NAME || "Studio's Zuidpark" },
         to: [{ email: to }],
         replyTo: { email, name: `${voornaam} ${naam}` },
-        subject: `Huuraanvraag ${interesse || "website"} — ${voornaam} ${naam}`,
+        subject: `Vraag via de website van ${voornaam} ${naam}`,
         htmlContent: html,
         textContent: text,
       }),

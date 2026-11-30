@@ -108,7 +108,7 @@ export default function Gallery({ photos }: { photos: Photo[] }) {
             </div>
 
             <p className="mt-4 text-center text-sm text-white/60">
-              {active.alt} — {(index ?? 0) + 1} / {photos.length}
+              {active.alt} ({(index ?? 0) + 1}/{photos.length})
             </p>
           </div>,
           document.body,

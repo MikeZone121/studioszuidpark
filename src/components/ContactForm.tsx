@@ -22,7 +22,7 @@ const LABELS: Record<string, string> = {
   voornaam: "Voornaam",
   email: "E-mail",
   telefoon: "Telefoon",
-  interesse: "Interesse",
+  interesse: "Woning",
   bericht: "Bericht",
 };
 
@@ -36,7 +36,7 @@ function openMailClient(values: Record<string, string>) {
     .map(([key, label]) => `${label}: ${values[key] || "-"}`)
     .join("\n");
 
-  const subject = `Huuraanvraag ${values.interesse || "website"} — ${values.voornaam} ${values.naam}`;
+  const subject = `Vraag via de website van ${values.voornaam} ${values.naam}`;
 
   window.location.href =
     `mailto:${contact.email}` +
@@ -108,7 +108,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
           <a href={`mailto:${contact.email}`} className="font-medium text-brand underline">
             {contact.email}
           </a>
-          . Verstuur die mail om je aanvraag af te ronden — of bel ons gewoon op{" "}
+          . Verstuur die mail om je vraag te versturen, of bel ons gewoon op{" "}
           <a href={contact.phoneHref} className="font-medium text-brand underline">
             {contact.phone}
           </a>
@@ -130,7 +130,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
       <div className="rounded-sm border border-line bg-sand p-8">
         <h3 className="display-title text-2xl text-ink">Bedankt voor je bericht</h3>
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-          We nemen zo snel mogelijk contact op. Dringend? Bel{" "}
+          We antwoorden zo snel mogelijk. Liever meteen? Bel{" "}
           <a href={contact.phoneHref} className="font-medium text-brand underline">
             {contact.phone}
           </a>
@@ -203,7 +203,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
 
       <div>
         <label htmlFor="interesse" className="sr-only">
-          Welke woning wil je huren?
+          Over welke woning gaat je vraag?
         </label>
         <select
           id="interesse"
@@ -211,13 +211,13 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
           defaultValue={preselect ?? ""}
           className={fieldClass}
         >
-          <option value="">Welke woning wil je huren?</option>
+          <option value="">Over welke woning gaat je vraag?</option>
           {units.map((unit) => (
             <option key={unit.slug} value={unit.title}>
-              {unit.title} — {unit.surface}
+              {unit.title} ({unit.surface})
             </option>
           ))}
-          <option value="Andere">Iets anders / algemene vraag</option>
+          <option value="Andere">Een andere vraag</option>
         </select>
       </div>
 
@@ -230,12 +230,12 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
           name="bericht"
           rows={5}
           required
-          placeholder="Vanaf wanneer zoek je, en welke opleiding volg je? *"
+          placeholder="Je vraag of opmerking *"
           className={`${fieldClass} resize-y`}
         />
       </div>
 
-      {/* Honeypot — onzichtbaar voor mensen, aantrekkelijk voor bots. */}
+      {/* Honeypot: onzichtbaar voor mensen, aantrekkelijk voor bots. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="website">Laat dit veld leeg</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />

@@ -1,7 +1,10 @@
 # Studio's Zuidpark
 
-Website voor **Studio's Zuidpark** — 8 studio's, 4 duplexen en 1 appartement te huur aan
-studenten, aan de Sint-Lievenspoortstraat 268 in Gent, vlak bij het Zuidpark.
+Informatieve website voor **Studio's Zuidpark**, een pand met 8 studio's, 4 duplexen en
+1 appartement voor studenten aan de Sint-Lievenspoortstraat 268 in Gent.
+
+De site houdt geen beschikbaarheid bij. Ze toont wat er in het pand is en laat
+geïnteresseerden een vraag stellen.
 
 Vervangt de oude WordPress-site door een statische React-app met een serverless
 contactformulier.
@@ -41,7 +44,7 @@ Node 20.19+ of 22.12+ (zie `.nvmrc`).
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173 — inclusief /api/contact
+npm run dev      # http://localhost:5173: inclusief /api/contact
 npm run build    # productiebuild in dist/
 npm run preview  # build lokaal bekijken
 ```
@@ -77,7 +80,7 @@ src/index.css           design-tokens: kleuren, fonts, animaties
 
 ## Inhoud aanpassen
 
-Vrijwel alles staat in **`src/data/site.ts`** — je hoeft geen componenten te openen:
+Vrijwel alles staat in **`src/data/site.ts`**: je hoeft geen componenten te openen:
 
 | Wat                                                            | Waar in `site.ts` |
 | -------------------------------------------------------------- | ----------------- |
@@ -102,7 +105,7 @@ onderschrift in de lightbox.
 
 Het formulier post naar `api/contact.ts`. Die functie:
 
-1. negeert inzendingen waarin het verborgen **honeypot**-veld is ingevuld — die krijgen een
+1. negeert inzendingen waarin het verborgen **honeypot**-veld is ingevuld: die krijgen een
    gewone `200 OK` terug zodat de bot niet merkt dat hij geblokkeerd is;
 2. valideert de verplichte velden en het e-mailadres;
 3. verstuurt de aanvraag via de **Brevo**-API naar `CONTACT_TO_EMAIL`, met `Reply-To` op het
@@ -115,7 +118,7 @@ de logische aanvulling.
 
 **Zolang Brevo niet ingesteld is** (`BREVO_API_KEY` leeg) valt het formulier terug op de
 mailclient van de bezoeker, met alle velden al ingevuld. De site werkt dus ook vóór de
-mailkoppeling klaar is. Zodra de variabelen gezet zijn verstuurt de server zelf — zonder
+mailkoppeling klaar is. Zodra de variabelen gezet zijn verstuurt de server zelf: zonder
 codewijziging.
 
 ### Environment variables
@@ -136,21 +139,22 @@ Kopieer `.env.example` naar `.env` voor lokaal gebruik. Geen van deze variabelen
 
 Gehost op **Vercel**, domein bij **Hostinger**. Elke push naar `main` deployt automatisch.
 
-De volledige procedure — Vercel-project, environment variables, DNS-records bij Hostinger,
-Brevo-afzender — staat in **[DEPLOY.md](./DEPLOY.md)**.
+De volledige procedure: Vercel-project, environment variables, DNS-records bij Hostinger,
+Brevo-afzender: staat in **[DEPLOY.md](./DEPLOY.md)**.
 
 > Let op bij de DNS: de e-mail van dit domein loopt via Hostinger (`mx1.hostinger.nl`).
 > Laat de nameservers bij Hostinger staan en pas enkel het `A`- en `CNAME`-record aan.
 
 ## Wat is er veranderd t.o.v. de oude site
 
-- **Navigatie en URL's** blijven identiek (Home, Studio, Duplex, Appartement, Contact, Huren).
-- **Alle teksten** zijn behouden; typfouten zoals "gelijksvloer" en "kleine terras" zijn
-  gecorrigeerd en de site is scherper op studenten gericht.
-- **Nieuw op de homepage**: een hero met de kerncijfers (8 / 4 / 1), vier USP-blokken en een
-  overzichtskaart per woningtype, zodat bezoekers meteen naar het juiste aanbod gaan.
+- **Navigatie en URL's** blijven identiek (Home, Studio, Duplex, Appartement, Contact).
+- **Teksten** zijn feitelijk gehouden: wat er in het pand is, zonder beloftes over
+  beschikbaarheid. Typfouten uit de oude site ("gelijksvloer", "kleine terras") zijn
+  gecorrigeerd.
+- **Nieuw op de homepage**: een hero met de kerncijfers (8 / 4 / 1), vier korte blokken over de ligging
+  en een overzichtskaart per woningtype.
 - **Galerij**: klikbare lightbox met toetsenbordbediening (←, →, Esc) in plaats van losse links.
-- **Formulier**: extra keuzeveld "Welke woning wil je huren?", vooraf ingevuld vanaf een
+- **Formulier**: extra keuzeveld "Over welke woning gaat je vraag?", vooraf ingevuld vanaf een
   detailpagina. De captcha-afbeelding van Contact Form 7 is vervangen door een onzichtbare
   honeypot; verzending loopt via de Brevo-API in plaats van PHP-mail.
 - **Toegankelijkheid**: skip-link, zichtbare focusstaten, alt-teksten op alle foto's,
@@ -161,8 +165,9 @@ Brevo-afzender — staat in **[DEPLOY.md](./DEPLOY.md)**.
 
 ## Nog aan te vullen
 
-- **Huurprijzen en beschikbaarheid** stonden niet op de oude site en zijn dus niet
-  overgenomen. Zodra die er zijn, kunnen ze per woningtype in `src/data/site.ts`.
+- **Huurprijzen** stonden niet op de oude site en zijn dus niet overgenomen. Wil je ze
+  tonen, dan kunnen ze per woningtype in `src/data/site.ts`. Beschikbaarheid wordt bewust
+  niet bijgehouden.
 - **Brevo-koppeling** activeren, zie [DEPLOY.md](./DEPLOY.md). Tot dan gebruikt het formulier
   de mailclient-fallback.
 

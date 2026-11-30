@@ -11,9 +11,9 @@ export default function UnitPage() {
 
   useEffect(() => {
     if (!unit) return;
-    document.title = `${unit.title} — Studio's Zuidpark`;
+    document.title = `${unit.title} | Studio's Zuidpark`;
     return () => {
-      document.title = "Studio's Zuidpark — Studentenwoningen te huur in Gent";
+      document.title = "Studio's Zuidpark | Studentenwoningen in Gent";
     };
   }, [unit]);
 
@@ -70,7 +70,7 @@ export default function UnitPage() {
       <section className="py-20 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <Reveal>
-            <h2 className="display-title text-3xl text-ink">Wat je krijgt</h2>
+            <h2 className="display-title text-3xl text-ink">Kenmerken</h2>
             <ul className="mt-6 space-y-3">
               {unit.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-3 text-ink-soft">
@@ -87,7 +87,7 @@ export default function UnitPage() {
               href="#contact"
               className="mt-9 inline-block rounded-sm bg-brand px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-dark"
             >
-              Deze {unit.title.toLowerCase()} huren?
+              Stel een vraag
             </a>
           </Reveal>
 
@@ -105,7 +105,7 @@ export default function UnitPage() {
 
       <section className="border-t border-line bg-white py-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <h2 className="display-title text-2xl text-ink">Ook interessant</h2>
+          <h2 className="display-title text-2xl text-ink">De andere woningen</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {others.map((other) => (
               <Link
