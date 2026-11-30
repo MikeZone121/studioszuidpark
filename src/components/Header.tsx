@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { units } from "../data/site";
 
@@ -13,6 +13,15 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const closeMenu = () => setOpen(false);
 
+  /**
+   * Sluit het mobiele menu bij een klik op eender welke link in de header.
+   * Gedelegeerd in plaats van per link, zodat een nieuw menu-item of knop
+   * dit gedrag vanzelf meekrijgt.
+   */
+  const closeOnLinkClick = (event: MouseEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest("a")) closeMenu();
+  };
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -25,6 +34,16 @@ export default function Header() {
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onChange = () => {
+      if (desktop.matches) closeMenu();
+    };
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
   }, [open]);
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -49,7 +68,10 @@ export default function Header() {
         Spring naar de inhoud
       </a>
 
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div
+        onClick={closeOnLinkClick}
+        className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8"
+      >
         <Link to="/" className="group flex items-center gap-3">
           <span className="font-display text-xl font-bold uppercase tracking-wide text-white">
             Studio&apos;s Zuidpark
@@ -62,19 +84,12 @@ export default function Header() {
               <Link
                 key={item.label}
                 to={item.to}
-                onClick={closeMenu}
                 className="relative py-1 text-sm font-medium uppercase tracking-[0.12em] text-white/65 transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-brand after:transition-all hover:text-white hover:after:w-full"
               >
                 {item.label}
               </Link>
             ) : (
-              <NavLink
-                key={item.label}
-                to={item.to}
-                end={item.end}
-                onClick={closeMenu}
-                className={linkClass}
-              >
+              <NavLink key={item.label} to={item.to} end={item.end} className={linkClass}>
                 {item.label}
               </NavLink>
             ),
@@ -116,6 +131,7 @@ export default function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
+        onClick={closeOnLinkClick}
         className="border-t border-white/10 bg-shell lg:hidden"
       >
         <nav
@@ -126,7 +142,6 @@ export default function Header() {
             <Link
               key={item.label}
               to={item.to}
-              onClick={closeMenu}
               className="border-b border-white/10 py-4 font-display text-xl uppercase tracking-wide text-white/80 transition-colors last:border-0 hover:text-white"
             >
               {item.label}
@@ -134,7 +149,6 @@ export default function Header() {
           ))}
           <Link
             to="/#contact"
-            onClick={closeMenu}
             className="mt-5 rounded-sm bg-brand px-5 py-3 text-center text-sm font-semibold uppercase tracking-[0.12em] text-white"
           >
             Stel een vraag
