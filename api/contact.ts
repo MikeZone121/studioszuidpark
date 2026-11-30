@@ -3,20 +3,17 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 /**
  * Contactformulier van studioszuidpark.be.
  *
- * Draait als serverless functie op Vercel zodat de Brevo-sleutel en het
- * reCAPTCHA-secret nooit in de browser terechtkomen.
+ * Draait als serverless functie op Vercel zodat de Brevo-sleutel nooit in de
+ * browser terechtkomt. Spam wordt tegengehouden met een honeypot-veld.
  *
  * Verwachte environment variables (Vercel → Settings → Environment Variables):
  *   BREVO_API_KEY          Brevo API key (v3)
  *   CONTACT_TO_EMAIL       ontvanger, bv. frieda.haezebrouck@telenet.be
  *   CONTACT_FROM_EMAIL     geverifieerde afzender in Brevo, bv. no-reply@studioszuidpark.be
  *   CONTACT_FROM_NAME      optioneel, standaard "Studio's Zuidpark"
- *   RECAPTCHA_SECRET_KEY   reCAPTCHA v3 secret
- *   RECAPTCHA_MIN_SCORE    optioneel, standaard 0.5
  */
 
 const BREVO_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
-const RECAPTCHA_ENDPOINT = "https://www.google.com/recaptcha/api/siteverify";
 
 const FIELD_LABELS: Record<string, string> = {
   naam: "Naam",
@@ -35,7 +32,6 @@ type Payload = {
   interesse?: string;
   bericht?: string;
   website?: string; // honeypot
-  recaptchaToken?: string;
 };
 
 const escapeHtml = (value: string) =>
@@ -46,43 +42,11 @@ const escapeHtml = (value: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-/** Knipt te lange invoer af en haalt regeleindes uit headerwaarden. */
+/** Knipt te lange invoer af. */
 const clean = (value: unknown, max = 2000) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-
-async function verifyRecaptcha(token: string, ip?: string) {
-  const secret = process.env.RECAPTCHA_SECRET_KEY;
-  if (!secret) return { ok: false, reason: "recaptcha-not-configured" as const };
-
-  const body = new URLSearchParams({ secret, response: token });
-  if (ip) body.set("remoteip", ip);
-
-  const response = await fetch(RECAPTCHA_ENDPOINT, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body,
-  });
-
-  const result = (await response.json()) as {
-    success?: boolean;
-    score?: number;
-    action?: string;
-    "error-codes"?: string[];
-  };
-
-  if (!result.success) {
-    return { ok: false, reason: "recaptcha-failed" as const, codes: result["error-codes"] };
-  }
-
-  const minScore = Number(process.env.RECAPTCHA_MIN_SCORE ?? 0.5);
-  if (typeof result.score === "number" && result.score < minScore) {
-    return { ok: false, reason: "recaptcha-low-score" as const, score: result.score };
-  }
-
-  return { ok: true as const, score: result.score };
-}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
@@ -93,7 +57,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const body: Payload =
     typeof req.body === "string" ? safeParse(req.body) : ((req.body ?? {}) as Payload);
 
-  // Honeypot: ingevuld = bot. We doen alsof alles goed ging.
+  // Honeypot: ingevuld = bot. We doen alsof alles goed ging, zodat de bot
+  // niet merkt dat hij geblokkeerd is en het niet opnieuw probeert.
   if (clean(body.website)) {
     return res.status(200).json({ ok: true });
   }
@@ -112,26 +77,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: "invalid-email" });
   }
 
-  const token = clean(body.recaptchaToken, 4000);
-  if (!token) {
-    return res.status(400).json({ error: "recaptcha-missing" });
-  }
-
-  const forwarded = req.headers["x-forwarded-for"];
-  const ip = Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(",")[0]?.trim();
-
-  const check = await verifyRecaptcha(token, ip);
-  if (!check.ok) {
-    console.warn("reCAPTCHA geweigerd:", check);
-    return res.status(403).json({ error: check.reason });
-  }
-
   const apiKey = process.env.BREVO_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL;
 
   if (!apiKey || !to || !from) {
-    console.error("Brevo niet volledig geconfigureerd (BREVO_API_KEY / CONTACT_TO_EMAIL / CONTACT_FROM_EMAIL).");
+    console.error(
+      "Brevo niet volledig geconfigureerd (BREVO_API_KEY / CONTACT_TO_EMAIL / CONTACT_FROM_EMAIL).",
+    );
     return res.status(500).json({ error: "mail-not-configured" });
   }
 
@@ -158,7 +111,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       </table>
       <p style="margin-top:20px;font-size:12px;color:#8a8a8a">
         Verzonden op ${new Date().toLocaleString("nl-BE", { timeZone: "Europe/Brussels" })}
-        ${typeof check.score === "number" ? ` · reCAPTCHA-score ${check.score}` : ""}
       </p>
     </div>
   `;

@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { contact, units } from "../data/site";
-import { RECAPTCHA_SITE_KEY, getRecaptchaToken } from "../lib/recaptcha";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ?? "/api/contact";
 
@@ -14,13 +13,35 @@ const fieldClass = `w-full ${baseField}`;
 const ERRORS: Record<string, string> = {
   "missing-fields": "Vul alle verplichte velden in.",
   "invalid-email": "Dat e-mailadres lijkt niet te kloppen.",
-  "recaptcha-missing": "De spamcontrole kon niet uitgevoerd worden. Herlaad de pagina en probeer opnieuw.",
-  "recaptcha-failed": "De spamcontrole is niet gelukt. Herlaad de pagina en probeer opnieuw.",
-  "recaptcha-low-score": "De spamcontrole heeft dit bericht geblokkeerd. Bel ons gerust even op.",
-  "recaptcha-not-configured": "De spamcontrole is nog niet ingesteld op de server.",
-  "mail-not-configured": "De mailkoppeling is nog niet ingesteld op de server.",
   "mail-failed": "Verzenden lukte niet.",
 };
+
+const LABELS: Record<string, string> = {
+  naam: "Naam",
+  voornaam: "Voornaam",
+  email: "E-mail",
+  telefoon: "Telefoon",
+  interesse: "Interesse",
+  bericht: "Bericht",
+};
+
+/**
+ * Vangnet zolang Brevo nog niet geconfigureerd is op de server: we openen de
+ * mailclient van de bezoeker met alles al ingevuld, in plaats van een fout te
+ * tonen. Zodra BREVO_API_KEY gezet is, komt dit pad niet meer aan bod.
+ */
+function openMailClient(values: Record<string, string>) {
+  const body = Object.entries(LABELS)
+    .map(([key, label]) => `${label}: ${values[key] || "-"}`)
+    .join("\n");
+
+  const subject = `Huuraanvraag ${values.interesse || "website"} — ${values.voornaam} ${values.naam}`;
+
+  window.location.href =
+    `mailto:${contact.email}` +
+    `?subject=${encodeURIComponent(subject)}` +
+    `&body=${encodeURIComponent(body)}`;
+}
 
 export default function ContactForm({ preselect }: { preselect?: string }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -37,21 +58,20 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
 
     setStatus("sending");
 
-    try {
-      const recaptchaToken = await getRecaptchaToken("contact");
+    const values = {
+      naam: String(data.get("naam") ?? ""),
+      voornaam: String(data.get("voornaam") ?? ""),
+      email: String(data.get("email") ?? ""),
+      telefoon: String(data.get("telefoon") ?? ""),
+      interesse: String(data.get("interesse") ?? ""),
+      bericht: String(data.get("bericht") ?? ""),
+    };
 
+    try {
       const response = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          naam: data.get("naam"),
-          voornaam: data.get("voornaam"),
-          email: data.get("email"),
-          telefoon: data.get("telefoon"),
-          interesse: data.get("interesse"),
-          bericht: data.get("bericht"),
-          recaptchaToken,
-        }),
+        body: JSON.stringify(values),
       });
 
       if (!response.ok) {
@@ -63,11 +83,45 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
       form.reset();
     } catch (caught) {
       const code = caught instanceof Error ? caught.message : "mail-failed";
+
+      if (code === "mail-not-configured") {
+        openMailClient(values);
+        setStatus("mailto");
+        form.reset();
+        return;
+      }
+
       setStatus("error");
       setError(
         `${ERRORS[code] ?? "Verzenden lukte niet."} Je kan ons ook bellen op ${contact.phone} of mailen naar ${contact.email}.`,
       );
     }
+  }
+
+  if (status === "mailto") {
+    return (
+      <div className="rounded-sm border border-line bg-sand p-8">
+        <h3 className="display-title text-2xl text-ink">Je mailprogramma opent</h3>
+        <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+          Je bericht staat klaar in een e-mail aan{" "}
+          <a href={`mailto:${contact.email}`} className="font-medium text-brand underline">
+            {contact.email}
+          </a>
+          . Verstuur die mail om je aanvraag af te ronden — of bel ons gewoon op{" "}
+          <a href={contact.phoneHref} className="font-medium text-brand underline">
+            {contact.phone}
+          </a>
+          .
+        </p>
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="mt-6 text-sm font-semibold uppercase tracking-[0.12em] text-brand"
+        >
+          Terug naar het formulier
+        </button>
+      </div>
+    );
   }
 
   if (status === "sent") {
@@ -148,7 +202,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
 
       <div>
         <label htmlFor="interesse" className="sr-only">
-          Waarin ben je geïnteresseerd?
+          Welke woning wil je huren?
         </label>
         <select
           id="interesse"
@@ -156,7 +210,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
           defaultValue={preselect ?? ""}
           className={fieldClass}
         >
-          <option value="">Waarin ben je geïnteresseerd?</option>
+          <option value="">Welke woning wil je huren?</option>
           {units.map((unit) => (
             <option key={unit.slug} value={unit.title}>
               {unit.title} — {unit.surface}
@@ -175,7 +229,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
           name="bericht"
           rows={5}
           required
-          placeholder="Eventuele opmerkingen *"
+          placeholder="Vanaf wanneer zoek je, en welke opleiding volg je? *"
           className={`${fieldClass} resize-y`}
         />
       </div>
@@ -192,12 +246,6 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
         </p>
       )}
 
-      {!RECAPTCHA_SITE_KEY && (
-        <p role="alert" className="text-sm font-medium text-brand">
-          VITE_RECAPTCHA_SITE_KEY ontbreekt — het formulier kan nog niet verzenden.
-        </p>
-      )}
-
       <button
         type="submit"
         disabled={status === "sending"}
@@ -206,27 +254,8 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
         {status === "sending" ? "Versturen…" : "Verstuur"}
       </button>
 
-      <p className="text-xs leading-relaxed text-ink-soft">
-        Je gegevens worden enkel gebruikt om je vraag te beantwoorden. Deze site is beveiligd
-        met reCAPTCHA; het{" "}
-        <a
-          href="https://policies.google.com/privacy"
-          target="_blank"
-          rel="noreferrer"
-          className="underline hover:text-brand"
-        >
-          privacybeleid
-        </a>{" "}
-        en de{" "}
-        <a
-          href="https://policies.google.com/terms"
-          target="_blank"
-          rel="noreferrer"
-          className="underline hover:text-brand"
-        >
-          servicevoorwaarden
-        </a>{" "}
-        van Google zijn van toepassing.
+      <p className="text-xs text-ink-soft">
+        Je gegevens worden enkel gebruikt om je vraag te beantwoorden.
       </p>
     </form>
   );

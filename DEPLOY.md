@@ -1,31 +1,34 @@
-# Deploy: Vercel + Hostinger + Brevo + reCAPTCHA
+# Deploy: Vercel + Hostinger + Brevo
 
-Volg de vier blokken in volgorde. Blok 1 en 2 leveren de sleutels die blok 3 nodig heeft.
-
----
-
-## 1. reCAPTCHA v3 (gratis)
-
-1. Ga naar <https://www.google.com/recaptcha/admin/create>.
-2. **Label**: `studioszuidpark.be` · **Type**: reCAPTCHA **v3**.
-3. **Domeinen**: voeg toe
-   - `studioszuidpark.be`
-   - `www.studioszuidpark.be`
-   - `localhost` (om lokaal te kunnen testen)
-   - de `*.vercel.app`-URL van je project kan je later nog toevoegen
-4. Je krijgt twee sleutels:
-
-   | Sleutel | Waar hij hoort |
-   | --- | --- |
-   | **Site key** (publiek) | `VITE_RECAPTCHA_SITE_KEY` |
-   | **Secret key** (geheim) | `RECAPTCHA_SECRET_KEY` |
-
-De secret key mag **nooit** een `VITE_`-prefix krijgen — alles met `VITE_` komt mee in de
-JavaScript die bezoekers downloaden.
+Volg de blokken in volgorde. Blok 2 (Brevo) mag je overslaan en later doen —
+blok 3 en 4 werken zonder.
 
 ---
 
-## 2. Brevo
+## 1. Spambescherming — niets in te stellen
+
+Het formulier gebruikt een **honeypot**: een verborgen veld `website` dat buiten beeld staat.
+Mensen zien het niet, bots vullen het wel in. Komt er iets in dat veld binnen, dan geeft de
+server een gewone `200 OK` terug zonder mail te versturen — de bot denkt dat het gelukt is en
+probeert het niet opnieuw.
+
+Geen externe dienst, geen sleutels, geen account, geen cookie- of privacyvermelding nodig.
+
+> Merk je op termijn toch spam? Dan voegen we [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/)
+> toe (gratis en ongelimiteerd). Dat is een half uur werk en verandert niets aan de rest van
+> de opzet.
+
+---
+
+## 2. Brevo — mag je overslaan
+
+> **Nog geen Brevo?** Prima. Laat `BREVO_API_KEY`, `CONTACT_TO_EMAIL` en
+> `CONTACT_FROM_EMAIL` gewoon leeg en sla dit blok over. Het formulier valt dan automatisch
+> terug op de mailclient van de bezoeker: hij krijgt een mail aan
+> `frieda.haezebrouck@telenet.be` met alle velden al ingevuld en hoeft enkel op versturen te
+> klikken. Zodra je de drie variabelen invult en opnieuw deployt, verstuurt de server zelf
+> en verdwijnt dat tussenstapje — zonder codewijziging.
+
 
 ### 2.1 API-sleutel
 
@@ -81,15 +84,15 @@ npx vercel --prod
 **Settings → Environment Variables**, voor alle drie de omgevingen (Production, Preview,
 Development):
 
-| Naam | Waarde | Geheim? |
-| --- | --- | --- |
-| `VITE_RECAPTCHA_SITE_KEY` | site key uit blok 1 | nee (publiek) |
-| `RECAPTCHA_SECRET_KEY` | secret key uit blok 1 | **ja** |
-| `RECAPTCHA_MIN_SCORE` | `0.5` | nee |
-| `BREVO_API_KEY` | API-sleutel uit blok 2 | **ja** |
-| `CONTACT_TO_EMAIL` | `frieda.haezebrouck@telenet.be` | nee |
-| `CONTACT_FROM_EMAIL` | je geverifieerde afzender | nee |
-| `CONTACT_FROM_NAME` | `Studio's Zuidpark` | nee |
+| Naam | Waarde | Geheim? | Nodig? |
+| --- | --- | --- | --- |
+| `BREVO_API_KEY` | API-sleutel uit blok 2 | **ja** | pas als je Brevo gebruikt |
+| `CONTACT_TO_EMAIL` | `frieda.haezebrouck@telenet.be` | nee | idem |
+| `CONTACT_FROM_EMAIL` | je geverifieerde afzender | nee | idem |
+| `CONTACT_FROM_NAME` | `Studio's Zuidpark` | nee | idem |
+
+Zonder deze variabelen deployt en draait de site gewoon — alleen het formulier gebruikt dan
+de mailclient-fallback uit blok 2.
 
 Na het toevoegen: **Deployments → … → Redeploy**. Environment variables worden pas
 meegenomen bij een nieuwe build.
@@ -140,7 +143,7 @@ maak er geen tweede bij — een domein mag maar één SPF-record hebben.
 ## Lokaal testen
 
 ```bash
-cp .env.example .env     # vul de echte sleutels in
+cp .env.example .env     # vul de Brevo-gegevens in
 npm run dev              # /api/contact draait mee op localhost:5173
 ```
 
@@ -156,9 +159,6 @@ npm run dev              # /api/contact draait mee op localhost:5173
 
    | Melding in de browser | Oorzaak |
    | --- | --- |
-   | "spamcontrole is nog niet ingesteld" | `RECAPTCHA_SECRET_KEY` ontbreekt |
-   | "spamcontrole is niet gelukt" | site key en secret key horen niet bij elkaar, of het domein staat niet in de reCAPTCHA-instellingen |
-   | "spamcontrole heeft dit geblokkeerd" | score onder `RECAPTCHA_MIN_SCORE` — eventueel naar `0.3` zetten |
    | "mailkoppeling is nog niet ingesteld" | `BREVO_API_KEY`, `CONTACT_TO_EMAIL` of `CONTACT_FROM_EMAIL` ontbreekt |
    | "Verzenden lukte niet" | Brevo weigert — meestal een niet-geverifieerde afzender |
 
