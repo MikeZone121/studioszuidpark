@@ -38,9 +38,9 @@ export default function Home() {
               <strong className="font-semibold text-white">8 studio&apos;s</strong>,{" "}
               <strong className="font-semibold text-white">4 duplexen</strong> en{" "}
               <strong className="font-semibold text-white">1 appartement</strong> in een goed
-              onderhouden pand nabij het Zuidpark, op wandelafstand van het openbaar vervoer,
-              de hogescholen en het stadscentrum. Er is ook een fietsenruimte in de garage.
-              Komt er een plek vrij, dan vind je ze hier.
+              onderhouden pand nabij het Zuidpark, op wandelafstand van het openbaar vervoer, de
+              hogescholen en het stadscentrum. Er is ook een fietsenruimte in de garage. Komt er
+              een plek vrij, dan vind je ze hier.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -107,7 +107,10 @@ export default function Home() {
       </section>
 
       {/* Aanbod */}
-      <section id="aanbod" className="scroll-mt-24 border-t border-line bg-white py-20 sm:py-28">
+      <section
+        id="aanbod"
+        className="scroll-mt-24 border-t border-line bg-white py-20 sm:py-28"
+      >
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">

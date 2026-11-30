@@ -3,7 +3,8 @@ import { contact, units } from "../data/site";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
-const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ?? "/api/contact";
+const ENDPOINT =
+  (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined) ?? "/api/contact";
 
 const baseField =
   "rounded-sm border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-soft/55 transition-colors focus:border-brand focus:outline-none";

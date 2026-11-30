@@ -37,7 +37,10 @@ export default function UnitPage() {
 
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <Reveal>
-            <nav aria-label="Kruimelpad" className="text-xs uppercase tracking-[0.14em] text-white/50">
+            <nav
+              aria-label="Kruimelpad"
+              className="text-xs uppercase tracking-[0.14em] text-white/50"
+            >
               <Link to="/" className="transition-colors hover:text-white">
                 Home
               </Link>

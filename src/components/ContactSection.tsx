@@ -32,9 +32,7 @@ export default function ContactSection({ preselect }: { preselect?: string }) {
     <section id="contact" className="scroll-mt-24 bg-sand py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-            Contact
-          </p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">Contact</p>
           <h2 className="display-title mt-3 text-4xl text-ink sm:text-5xl">
             Interesse om te huren?
           </h2>

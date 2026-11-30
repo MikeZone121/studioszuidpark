@@ -29,7 +29,6 @@ Geen externe dienst, geen sleutels, geen account, geen cookie- of privacyvermeld
 > klikken. Zodra je de drie variabelen invult en opnieuw deployt, verstuurt de server zelf
 > en verdwijnt dat tussenstapje — zonder codewijziging.
 
-
 ### 2.1 API-sleutel
 
 1. <https://app.brevo.com/settings/keys/api> → **Generate a new API key**.
@@ -51,7 +50,7 @@ bij Hostinger toevoegt.
 
 De afzender die je kiest, zet je als `CONTACT_FROM_EMAIL`.
 
-> Let op: `CONTACT_FROM_EMAIL` is de *verzender*, niet de ontvanger. De aanvragen komen
+> Let op: `CONTACT_FROM_EMAIL` is de _verzender_, niet de ontvanger. De aanvragen komen
 > binnen op `CONTACT_TO_EMAIL` (`frieda.haezebrouck@telenet.be`), en `Reply-To` staat op het
 > adres van de bezoeker — je kan dus meteen op de mail antwoorden.
 
@@ -84,12 +83,12 @@ npx vercel --prod
 **Settings → Environment Variables**, voor alle drie de omgevingen (Production, Preview,
 Development):
 
-| Naam | Waarde | Geheim? | Nodig? |
-| --- | --- | --- | --- |
-| `BREVO_API_KEY` | API-sleutel uit blok 2 | **ja** | pas als je Brevo gebruikt |
-| `CONTACT_TO_EMAIL` | `frieda.haezebrouck@telenet.be` | nee | idem |
-| `CONTACT_FROM_EMAIL` | je geverifieerde afzender | nee | idem |
-| `CONTACT_FROM_NAME` | `Studio's Zuidpark` | nee | idem |
+| Naam                 | Waarde                          | Geheim? | Nodig?                    |
+| -------------------- | ------------------------------- | ------- | ------------------------- |
+| `BREVO_API_KEY`      | API-sleutel uit blok 2          | **ja**  | pas als je Brevo gebruikt |
+| `CONTACT_TO_EMAIL`   | `frieda.haezebrouck@telenet.be` | nee     | idem                      |
+| `CONTACT_FROM_EMAIL` | je geverifieerde afzender       | nee     | idem                      |
+| `CONTACT_FROM_NAME`  | `Studio's Zuidpark`             | nee     | idem                      |
 
 Zonder deze variabelen deployt en draait de site gewoon — alleen het formulier gebruikt dan
 de mailclient-fallback uit blok 2.
@@ -110,16 +109,16 @@ meegenomen bij een nieuwe build.
    `xxxxxxxx.vercel-dns-0xx.com`, en het A-record-IP kan per project verschillen).
 3. Hostinger → **hPanel → Domeinen → studioszuidpark.be → DNS / Nameservers → DNS-records**:
 
-   | Type | Naam | Waarde |
-   | --- | --- | --- |
-   | `A` | `@` | het IP-adres dat Vercel toont |
+   | Type    | Naam  | Waarde                           |
+   | ------- | ----- | -------------------------------- |
+   | `A`     | `@`   | het IP-adres dat Vercel toont    |
    | `CNAME` | `www` | de CNAME-waarde die Vercel toont |
 
    Verwijder of pas bestaande `A`/`CNAME`-records voor `@` en `www` aan — twee records voor
    dezelfde naam geeft een "Invalid Configuration" in Vercel.
 
 > **Laat de nameservers bij Hostinger staan.** Je kan ook de Vercel-nameservers gebruiken,
-> maar dan verhuis je *alle* DNS, inclusief de MX-records voor e-mail. Enkel het A- en
+> maar dan verhuis je _alle_ DNS, inclusief de MX-records voor e-mail. Enkel het A- en
 > CNAME-record aanpassen laat je mail en al je andere records onaangeroerd.
 
 Doorgeven duurt doorgaans 15 minuten tot een paar uur. Vercel zet daarna automatisch een
@@ -129,11 +128,11 @@ gratis SSL-certificaat klaar.
 
 Zelfde DNS-scherm bij Hostinger, de records die Brevo toont:
 
-| Type | Naam | Waarvoor |
-| --- | --- | --- |
-| `TXT` | `brevo-code` | domeinverificatie |
+| Type  | Naam              | Waarvoor          |
+| ----- | ----------------- | ----------------- |
+| `TXT` | `brevo-code`      | domeinverificatie |
 | `TXT` | `mail._domainkey` | DKIM-handtekening |
-| `TXT` | `_dmarc` | DMARC-beleid |
+| `TXT` | `_dmarc`          | DMARC-beleid      |
 
 Heb je al een SPF-record op `@`? Voeg `include:spf.brevo.com` toe aan het bestaande record;
 maak er geen tweede bij — een domein mag maar één SPF-record hebben.
@@ -157,9 +156,9 @@ npm run dev              # /api/contact draait mee op localhost:5173
 2. Mail binnen op `CONTACT_TO_EMAIL`? Klaar.
 3. Niet? Kijk in **Vercel → je project → Logs** bij `/api/contact`. De functie logt de reden:
 
-   | Melding in de browser | Oorzaak |
-   | --- | --- |
+   | Melding in de browser                 | Oorzaak                                                               |
+   | ------------------------------------- | --------------------------------------------------------------------- |
    | "mailkoppeling is nog niet ingesteld" | `BREVO_API_KEY`, `CONTACT_TO_EMAIL` of `CONTACT_FROM_EMAIL` ontbreekt |
-   | "Verzenden lukte niet" | Brevo weigert — meestal een niet-geverifieerde afzender |
+   | "Verzenden lukte niet"                | Brevo weigert — meestal een niet-geverifieerde afzender               |
 
 In Brevo zie je elke verzending terug onder **Transactional → Logs**.

@@ -1,45 +1,106 @@
 # Studio's Zuidpark
 
-Nieuwe website voor Studio's Zuidpark (Sint-Lievenspoortstraat 268, 9000 Gent) — een herbouw
-van studioszuidpark.be als moderne single-page app.
+Website voor **Studio's Zuidpark** — 8 studio's, 4 duplexen en 1 appartement te huur aan
+studenten, aan de Sint-Lievenspoortstraat 268 in Gent, vlak bij het Zuidpark.
+
+Vervangt de oude WordPress-site door een statische React-app met een serverless
+contactformulier.
+
+![De homepage van Studio's Zuidpark](docs/screenshot.jpg)
+
+---
+
+## Inhoud
+
+- [Stack](#stack)
+- [Aan de slag](#aan-de-slag)
+- [Structuur](#structuur)
+- [Inhoud aanpassen](#inhoud-aanpassen)
+- [Contactformulier](#contactformulier)
+- [Deployen](#deployen)
+- [Wat is er veranderd t.o.v. de oude site](#wat-is-er-veranderd-tov-de-oude-site)
+- [Nog aan te vullen](#nog-aan-te-vullen)
+
+---
 
 ## Stack
 
-| Keuze | Waarom |
-| --- | --- |
-| **React 19 + TypeScript** | Gevraagd, en typeveiligheid houdt de inhoudsdata (`src/data/site.ts`) consistent. |
-| **Vite** | Zeer snelle dev-server, kleine statische build. |
-| **Tailwind CSS v4** | Design-tokens (`src/index.css`) centraal, geen losse CSS-bestanden die uit elkaar lopen. |
-| **React Router** | Behoudt de bestaande URL's: `/`, `/studio`, `/duplex`, `/appartement`. |
+| Keuze                     | Waarom                                                                                    |
+| ------------------------- | ----------------------------------------------------------------------------------------- |
+| **React 19 + TypeScript** | Typeveiligheid houdt de inhoudsdata in `src/data/site.ts` consistent.                     |
+| **Vite**                  | Zeer snelle dev-server, kleine statische build.                                           |
+| **Tailwind CSS v4**       | Design-tokens centraal in `src/index.css`, geen losse CSS-bestanden die uit elkaar lopen. |
+| **React Router**          | Behoudt de URL's van de oude site: `/`, `/studio`, `/duplex`, `/appartement`.             |
+| **Vercel Functions**      | Eén serverless functie voor het contactformulier, zodat API-sleutels server-side blijven. |
 
-De output is volledig statisch: te hosten op Netlify, Vercel, Cloudflare Pages of gewoon
-een map op de huidige webhosting.
+De frontend-output is volledig statisch. Enige dynamische onderdeel is `api/contact.ts`.
 
 ## Aan de slag
 
+Node 20.19+ of 22.12+ (zie `.nvmrc`).
+
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5173 — inclusief /api/contact
 npm run build    # productiebuild in dist/
 npm run preview  # build lokaal bekijken
 ```
 
+Alle controles in één keer, hetzelfde als wat CI draait:
+
+```bash
+npm run check    # typecheck + lint + formatting + build
+```
+
+| Script              | Doet                                                        |
+| ------------------- | ----------------------------------------------------------- |
+| `npm run dev`       | Vite dev-server, met de functies uit `api/` eraan gekoppeld |
+| `npm run build`     | `tsc -b` gevolgd door `vite build`                          |
+| `npm run typecheck` | TypeScript over `src/` én `api/`                            |
+| `npm run lint`      | oxlint                                                      |
+| `npm run format`    | Prettier schrijft alles recht                               |
+| `npm run check`     | alles hierboven, in volgorde                                |
+
 ## Structuur
 
 ```
-api/contact.ts        serverless functie: honeypot-check + verzenden via Brevo
-public/images/        alle foto's, overgenomen van de bestaande site
-src/data/site.ts      alle teksten, kenmerken, galerijen en contactgegevens
-src/components/       Header, Footer, Gallery (lightbox), ContactSection, ContactForm, Reveal
-src/pages/            Home en UnitPage (één pagina voor studio/duplex/appartement)
+api/contact.ts          serverless functie: honeypot-check + verzenden via Brevo
+docs/screenshot.jpg     afbeelding voor deze README
+public/images/          alle foto's, overgenomen van de bestaande site
+src/data/site.ts        alle teksten, kenmerken, galerijen en contactgegevens
+src/components/         Header, Footer, Gallery (lightbox), ContactSection,
+                        ContactForm, Reveal, ScrollToTop
+src/pages/              Home en UnitPage (één pagina voor studio/duplex/appartement)
+src/index.css           design-tokens: kleuren, fonts, animaties
+.github/workflows/ci.yml  typecheck, lint, formatting en build bij elke push
 ```
 
-Inhoud aanpassen gebeurt in `src/data/site.ts` — tekst, kenmerken en foto's staan daar
-samen, zonder dat je componenten moet openen.
+## Inhoud aanpassen
+
+Vrijwel alles staat in **`src/data/site.ts`** — je hoeft geen componenten te openen:
+
+| Wat                                                            | Waar in `site.ts` |
+| -------------------------------------------------------------- | ----------------- |
+| Telefoon, e-mail, adres, Maps-link                             | `contact`         |
+| Beschrijving, oppervlakte, kenmerken en galerij per woningtype | `units`           |
+| De vier blokken onder de hero                                  | `highlights`      |
+
+**Een foto toevoegen**: zet het bestand in `public/images/` en voeg een regel toe aan de
+`gallery` van het juiste woningtype:
+
+```ts
+{ src: "/images/nieuwe-foto.jpg", alt: "Korte beschrijving van wat je ziet" }
+```
+
+Die `alt` is geen formaliteit: hij wordt voorgelezen door schermlezers en verschijnt als
+onderschrift in de lightbox.
+
+**De paginatitel en meta-omschrijving** staan in `index.html`. Vergeet bij een wijziging de
+`og:`-tags niet, die bepalen hoe een gedeelde link eruitziet op WhatsApp en Facebook.
 
 ## Contactformulier
 
-Het formulier post naar `api/contact.ts`, een serverless functie op Vercel. Die functie:
+Het formulier post naar `api/contact.ts`. Die functie:
 
 1. negeert inzendingen waarin het verborgen **honeypot**-veld is ingevuld — die krijgen een
    gewone `200 OK` terug zodat de bot niet merkt dat hij geblokkeerd is;
@@ -48,33 +109,64 @@ Het formulier post naar `api/contact.ts`, een serverless functie op Vercel. Die 
    adres van de bezoeker zodat je meteen kan antwoorden.
 
 Bewust géén captcha: geen externe dienst, geen sleutels, geen drempel voor bezoekers en geen
-privacyvermelding nodig. Komt er later toch spam door, dan is
-[Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) de logische aanvulling.
+privacyvermelding nodig. Er laadt dan ook geen enkel extern script op de site. Komt er later
+toch spam door, dan is [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/)
+de logische aanvulling.
 
-Is Brevo nog niet ingesteld (`BREVO_API_KEY` leeg), dan valt het formulier terug op de
-mailclient van de bezoeker met alle velden al ingevuld. Zo werkt de site ook vóór de
-mailkoppeling klaar is. De Brevo-sleutel staat alleen op de server — nooit in de browser.
-Volledige installatie-instructies staan in **[DEPLOY.md](./DEPLOY.md)**.
+**Zolang Brevo niet ingesteld is** (`BREVO_API_KEY` leeg) valt het formulier terug op de
+mailclient van de bezoeker, met alle velden al ingevuld. De site werkt dus ook vóór de
+mailkoppeling klaar is. Zodra de variabelen gezet zijn verstuurt de server zelf — zonder
+codewijziging.
 
-Lokaal testen kan gewoon met `npm run dev`: een kleine Vite-middleware (`devApi` in
-`vite.config.ts`) draait de functies uit `api/` mee, zodat je de Vercel CLI niet nodig hebt.
+### Environment variables
+
+Kopieer `.env.example` naar `.env` voor lokaal gebruik. Geen van deze variabelen heeft een
+`VITE_`-prefix, ze blijven dus server-side en komen nooit in de browser terecht.
+
+| Naam                 | Waarvoor                                 |
+| -------------------- | ---------------------------------------- |
+| `BREVO_API_KEY`      | Brevo API key v3                         |
+| `CONTACT_TO_EMAIL`   | ontvanger van de aanvragen               |
+| `CONTACT_FROM_EMAIL` | geverifieerde afzender in Brevo          |
+| `CONTACT_FROM_NAME`  | optioneel, standaard `Studio's Zuidpark` |
+
+`.env` staat in `.gitignore` en gaat nooit mee naar GitHub.
+
+## Deployen
+
+Gehost op **Vercel**, domein bij **Hostinger**. Elke push naar `main` deployt automatisch.
+
+De volledige procedure — Vercel-project, environment variables, DNS-records bij Hostinger,
+Brevo-afzender — staat in **[DEPLOY.md](./DEPLOY.md)**.
+
+> Let op bij de DNS: de e-mail van dit domein loopt via Hostinger (`mx1.hostinger.nl`).
+> Laat de nameservers bij Hostinger staan en pas enkel het `A`- en `CNAME`-record aan.
 
 ## Wat is er veranderd t.o.v. de oude site
 
-- **Navigatie** blijft identiek (Home, Studio, Duplex, Appartement, Contact, Huren).
-- **Alle teksten** van de oude site zijn behouden; typfouten zoals "gelijksvloer" en
-  "kleine terras" zijn gecorrigeerd.
-- **Nieuw op de homepage**: een hero met de kerncijfers (8 / 4 / 1), vier USP-blokken en
-  een overzichtskaart per woningtype, zodat bezoekers meteen naar het juiste aanbod gaan.
+- **Navigatie en URL's** blijven identiek (Home, Studio, Duplex, Appartement, Contact, Huren).
+- **Alle teksten** zijn behouden; typfouten zoals "gelijksvloer" en "kleine terras" zijn
+  gecorrigeerd en de site is scherper op studenten gericht.
+- **Nieuw op de homepage**: een hero met de kerncijfers (8 / 4 / 1), vier USP-blokken en een
+  overzichtskaart per woningtype, zodat bezoekers meteen naar het juiste aanbod gaan.
 - **Galerij**: klikbare lightbox met toetsenbordbediening (←, →, Esc) in plaats van losse links.
-- **Formulier**: extra keuzeveld "waarin ben je geïnteresseerd?", vooraf ingevuld vanaf een
+- **Formulier**: extra keuzeveld "Welke woning wil je huren?", vooraf ingevuld vanaf een
   detailpagina. De captcha-afbeelding van Contact Form 7 is vervangen door een onzichtbare
   honeypot; verzending loopt via de Brevo-API in plaats van PHP-mail.
 - **Toegankelijkheid**: skip-link, zichtbare focusstaten, alt-teksten op alle foto's,
   `prefers-reduced-motion` wordt gerespecteerd.
 - **SEO**: beschrijvende titels en meta/OG-tags, `robots.txt` en `sitemap.xml`.
+- **Geen WordPress meer**: geen plugin-updates, geen database, geen PHP. De site is een map
+  met statische bestanden plus één functie.
 
 ## Nog aan te vullen
 
-Huurprijzen en beschikbaarheid stonden niet op de oude site en zijn dus niet overgenomen.
-Zodra die er zijn, kunnen ze per woningtype in `src/data/site.ts` bij.
+- **Huurprijzen en beschikbaarheid** stonden niet op de oude site en zijn dus niet
+  overgenomen. Zodra die er zijn, kunnen ze per woningtype in `src/data/site.ts`.
+- **Brevo-koppeling** activeren, zie [DEPLOY.md](./DEPLOY.md). Tot dan gebruikt het formulier
+  de mailclient-fallback.
+
+---
+
+© Studio's Zuidpark. Alle rechten voorbehouden. Deze broncode en het fotomateriaal zijn
+eigendom van de opdrachtgever en niet vrij herbruikbaar.

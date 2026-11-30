@@ -118,7 +118,10 @@ export default function Header() {
         hidden={!open}
         className="border-t border-white/10 bg-shell lg:hidden"
       >
-        <nav className="mx-auto flex max-w-6xl flex-col px-5 py-4 sm:px-8" aria-label="Mobiele navigatie">
+        <nav
+          className="mx-auto flex max-w-6xl flex-col px-5 py-4 sm:px-8"
+          aria-label="Mobiele navigatie"
+        >
           {navItems.map((item) => (
             <Link
               key={item.label}
