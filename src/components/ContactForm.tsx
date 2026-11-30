@@ -22,7 +22,7 @@ const LABELS: Record<string, string> = {
   voornaam: "Voornaam",
   email: "E-mail",
   telefoon: "Telefoon",
-  interesse: "Woning",
+  interesse: "Gaat over",
   bericht: "Bericht",
 };
 
@@ -203,7 +203,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
 
       <div>
         <label htmlFor="interesse" className="sr-only">
-          Over welke woning gaat je vraag?
+          Waarover gaat je vraag?
         </label>
         <select
           id="interesse"
@@ -211,7 +211,7 @@ export default function ContactForm({ preselect }: { preselect?: string }) {
           defaultValue={preselect ?? ""}
           className={fieldClass}
         >
-          <option value="">Over welke woning gaat je vraag?</option>
+          <option value="">Waarover gaat je vraag?</option>
           {units.map((unit) => (
             <option key={unit.slug} value={unit.title}>
               {unit.title} ({unit.surface})

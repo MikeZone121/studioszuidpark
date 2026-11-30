@@ -20,7 +20,7 @@ const FIELD_LABELS: Record<string, string> = {
   voornaam: "Voornaam",
   email: "E-mail",
   telefoon: "Telefoon",
-  interesse: "Woning",
+  interesse: "Gaat over",
   bericht: "Bericht",
 };
 

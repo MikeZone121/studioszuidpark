@@ -68,6 +68,8 @@ npm run check    # typecheck + lint + formatting + build
 
 ```
 api/contact.ts          serverless functie: honeypot-check + verzenden via Brevo
+scripts/prerender.ts    rendert elke route naar statische HTML na de build
+scripts/sitemap.ts      genereert dist/sitemap.xml uit pageMeta
 docs/screenshot.jpg     afbeelding voor deze README
 public/images/          alle foto's, overgenomen van de bestaande site
 src/data/site.ts        alle teksten, kenmerken, galerijen en contactgegevens
@@ -98,8 +100,9 @@ Vrijwel alles staat in **`src/data/site.ts`**: je hoeft geen componenten te open
 Die `alt` is geen formaliteit: hij wordt voorgelezen door schermlezers en verschijnt als
 onderschrift in de lightbox.
 
-**De paginatitel en meta-omschrijving** staan in `index.html`. Vergeet bij een wijziging de
-`og:`-tags niet, die bepalen hoe een gedeelde link eruitziet op WhatsApp en Facebook.
+**Titels en meta-omschrijvingen** staan per pagina in `pageMeta` in `src/data/site.ts`. Die
+ene plek voedt zowel de geprerenderde HTML als de `og:`-tags en de sitemap, dus je hoeft
+niets dubbel te onderhouden.
 
 ## Contactformulier
 
@@ -159,7 +162,11 @@ Brevo-afzender: staat in **[DEPLOY.md](./DEPLOY.md)**.
   honeypot; verzending loopt via de Brevo-API in plaats van PHP-mail.
 - **Toegankelijkheid**: skip-link, zichtbare focusstaten, alt-teksten op alle foto's,
   `prefers-reduced-motion` wordt gerespecteerd.
-- **SEO**: beschrijvende titels en meta/OG-tags, `robots.txt` en `sitemap.xml`.
+- **SEO**: de productiebuild wordt geprerenderd, dus elke pagina staat als echte HTML op de
+  server in plaats van als lege shell. Eigen titel, omschrijving, canonical en OG-tags per
+  pagina, JSON-LD structured data op de homepage, plus `robots.txt` en een gegenereerde
+  `sitemap.xml`.
+- **Breadcrumb** op de detailpagina's is verwijderd.
 - **Geen WordPress meer**: geen plugin-updates, geen database, geen PHP. De site is een map
   met statische bestanden plus één functie.
 

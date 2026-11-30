@@ -47,7 +47,7 @@ export default function Home() {
                 href="#aanbod"
                 className="rounded-sm bg-brand px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-dark"
               >
-                Bekijk de woningen
+                Bekijk het pand
               </a>
               <a
                 href="#contact"
@@ -112,7 +112,9 @@ export default function Home() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
               Het pand
             </p>
-            <h2 className="display-title mt-3 text-4xl text-ink sm:text-5xl">De woningen</h2>
+            <h2 className="display-title mt-3 text-4xl text-ink sm:text-5xl">
+              Studio&apos;s, duplexen en een appartement
+            </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">
               Hieronder staat per type wat je mag verwachten, met foto&apos;s. We houden op deze
               site niet bij wat vrij is. Meestal is alles verhuurd. Wil je weten of er iets

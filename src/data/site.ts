@@ -128,3 +128,32 @@ export const highlights = [
     body: "Vragen stel je rechtstreeks, per telefoon of mail. Er zit geen makelaar tussen.",
   },
 ];
+
+export const SITE_URL = "https://www.studioszuidpark.be";
+
+export type PageMeta = {
+  path: string;
+  title: string;
+  description: string;
+  image: string;
+};
+
+/** Titel en omschrijving per pagina. Gebruikt door de prerender en door de router. */
+export const pageMeta: PageMeta[] = [
+  {
+    path: "/",
+    title: "Studio's Zuidpark, studentenwoningen in Gent",
+    description:
+      "Studio's Zuidpark is een pand met 8 studio's, 4 duplexen en 1 appartement voor studenten aan de Sint-Lievenspoortstraat 268 in Gent, vlak bij het Zuidpark.",
+    image: "/images/achtergrond.jpg",
+  },
+  ...units.map((unit) => ({
+    path: `/${unit.slug}`,
+    title: `${unit.title} van ${unit.surface} in Studio's Zuidpark, Gent`,
+    description: unit.description,
+    image: unit.cover,
+  })),
+];
+
+export const metaForPath = (path: string) =>
+  pageMeta.find((m) => m.path === path) ?? pageMeta[0];

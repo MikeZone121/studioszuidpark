@@ -19,7 +19,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footernavigatie">
-          <h2 className="display-title text-sm text-white">De woningen</h2>
+          <h2 className="display-title text-sm text-white">In het pand</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             {units.map((u) => (
               <li key={u.slug}>

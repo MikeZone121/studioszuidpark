@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studioszuidpark.be/sitemap.xml
+Sitemap: https://www.studioszuidpark.be/sitemap.xml

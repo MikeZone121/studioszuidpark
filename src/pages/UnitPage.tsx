@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import ContactSection from "../components/ContactSection";
 import Gallery from "../components/Gallery";
@@ -8,14 +7,6 @@ import { unitBySlug, units } from "../data/site";
 export default function UnitPage() {
   const { slug } = useParams();
   const unit = slug ? unitBySlug(slug) : undefined;
-
-  useEffect(() => {
-    if (!unit) return;
-    document.title = `${unit.title} | Studio's Zuidpark`;
-    return () => {
-      document.title = "Studio's Zuidpark | Studentenwoningen in Gent";
-    };
-  }, [unit]);
 
   if (!unit) return <Navigate to="/" replace />;
 
@@ -37,18 +28,7 @@ export default function UnitPage() {
 
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <Reveal>
-            <nav
-              aria-label="Kruimelpad"
-              className="text-xs uppercase tracking-[0.14em] text-white/50"
-            >
-              <Link to="/" className="transition-colors hover:text-white">
-                Home
-              </Link>
-              <span className="px-2">/</span>
-              <span className="text-white/80">{unit.title}</span>
-            </nav>
-
-            <h1 className="display-title mt-5 text-5xl leading-[0.95] sm:text-6xl lg:text-7xl">
+            <h1 className="display-title text-5xl leading-[0.95] sm:text-6xl lg:text-7xl">
               {unit.title}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75">
@@ -105,7 +85,7 @@ export default function UnitPage() {
 
       <section className="border-t border-line bg-white py-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <h2 className="display-title text-2xl text-ink">De andere woningen</h2>
+          <h2 className="display-title text-2xl text-ink">De andere types</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {others.map((other) => (
               <Link

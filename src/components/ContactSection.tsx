@@ -37,8 +37,8 @@ export default function ContactSection({ preselect }: { preselect?: string }) {
             Een vraag over het pand?
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft">
-            Heb je een vraag over een van de woningen, of wil je weten of er iets vrijkomt? Laat
-            hieronder je gegevens achter, of bel gewoon even.
+            Heb je een vraag over een studio, een duplex of het appartement, of wil je weten of
+            er iets vrijkomt? Laat hieronder je gegevens achter, of bel gewoon even.
           </p>
         </Reveal>
 
