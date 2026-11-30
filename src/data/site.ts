@@ -30,7 +30,7 @@ export const units: Unit[] = [
     title: "Studio",
     tagline: "28 m² met eigen keuken en badkamer",
     description:
-      "De studio is 28 m², met privé keuken en badkamer. Ideaal voor studenten die graag dicht bij het stadscentrum en de hogescholen wonen.",
+      "Studio van 28 m² met privé keuken en badkamer, te huur aan studenten. Ideaal als je graag dicht bij de hogescholen en het stadscentrum woont.",
     surface: "28 m²",
     count: "8 studio's",
     features: [
@@ -59,7 +59,7 @@ export const units: Unit[] = [
     title: "Duplex",
     tagline: "42 m² mezzanine met eigen keuken en badkamer",
     description:
-      "Een mezzanine duplex van 42 m², met privé keuken en badkamer. Ideaal voor studenten of pas afgestudeerden die wat meer ruimte zoeken.",
+      "Mezzanine duplex van 42 m² met privé keuken en badkamer, te huur aan studenten. Ideaal als je als student wat meer ruimte zoekt.",
     surface: "42 m²",
     count: "4 duplexen",
     features: [
@@ -90,7 +90,7 @@ export const units: Unit[] = [
     title: "Appartement",
     tagline: "± 100 m² op het gelijkvloers met 2 slaapkamers",
     description:
-      "Appartement op het gelijkvloers van ongeveer 100 m² met 2 slaapkamers. Een vernieuwde badkamer en open keuken. Er is ook een klein terras aanwezig.",
+      "Appartement van ongeveer 100 m² op het gelijkvloers met 2 slaapkamers, vernieuwde badkamer, open keuken en een klein terras. Te huur aan studenten, bijvoorbeeld om samen te delen.",
     surface: "± 100 m²",
     count: "1 appartement",
     features: [
@@ -99,6 +99,7 @@ export const units: Unit[] = [
       "Open keuken",
       "Klein terras",
       "Gelijkvloers, geen trappen",
+      "Te delen door 2 studenten",
     ],
     cover: "/images/living-1.jpg",
     gallery: [
@@ -119,18 +120,18 @@ export const unitBySlug = (slug: string) => units.find((u) => u.slug === slug);
 export const highlights = [
   {
     title: "Vlak bij het Zuidpark",
-    body: "Rustig wonen aan de rand van het park, met het Gentse stadscentrum op wandelafstand.",
+    body: "Rustig studeren aan de rand van het park, met het Gentse stadscentrum op wandelafstand.",
   },
   {
-    title: "Openbaar vervoer om de hoek",
-    body: "Tram- en bushaltes en het Zuid liggen op enkele minuten stappen van de voordeur.",
+    title: "Vlot naar de les",
+    body: "Tram- en bushaltes en het Zuid liggen op enkele minuten stappen van de voordeur, de hogescholen zijn snel bereikbaar.",
   },
   {
     title: "Fietsenruimte in de garage",
-    body: "Je fiets staat droog en veilig binnen, in de afgesloten garage van het pand.",
+    body: "Je studentenfiets staat droog en veilig binnen, in de afgesloten garage van het pand.",
   },
   {
     title: "Goed onderhouden pand",
-    body: "Een verzorgd gebouw dat van nabij wordt opgevolgd, met korte lijnen bij vragen.",
+    body: "Een verzorgd gebouw dat van nabij wordt opgevolgd, met korte lijnen bij vragen van huurders en ouders.",
   },
 ];

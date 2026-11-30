@@ -13,7 +13,7 @@ export default function UnitPage() {
     if (!unit) return;
     document.title = `${unit.title} — Studio's Zuidpark`;
     return () => {
-      document.title = "Studio's Zuidpark — Studio's, duplexen en een appartement in Gent";
+      document.title = "Studio's Zuidpark — Studentenwoningen te huur in Gent";
     };
   }, [unit]);
 
@@ -84,7 +84,7 @@ export default function UnitPage() {
               href="#contact"
               className="mt-9 inline-block rounded-sm bg-brand px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-dark"
             >
-              {unit.title} huren?
+              Deze {unit.title.toLowerCase()} huren?
             </a>
           </Reveal>
 

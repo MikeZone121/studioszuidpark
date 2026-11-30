@@ -51,9 +51,6 @@ export default function Header() {
 
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link to="/" className="group flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-sm bg-brand font-display text-lg font-bold leading-none text-white">
-            SZ
-          </span>
           <span className="font-display text-xl font-bold uppercase tracking-wide text-white">
             Studio&apos;s Zuidpark
           </span>

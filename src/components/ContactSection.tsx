@@ -36,11 +36,11 @@ export default function ContactSection({ preselect }: { preselect?: string }) {
             Contact
           </p>
           <h2 className="display-title mt-3 text-4xl text-ink sm:text-5xl">
-            Meer info gewenst?
+            Interesse om te huren?
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-soft">
-            Laat je gegevens achter en we bezorgen je snel de beschikbaarheid, de huurprijs
-            en een moment om te komen kijken.
+            Laat je gegevens achter — als student of als ouder — en we bezorgen je snel de
+            beschikbaarheid, de huurprijs en een moment om te komen kijken.
           </p>
         </Reveal>
 

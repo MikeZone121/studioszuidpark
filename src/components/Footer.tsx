@@ -9,21 +9,18 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center rounded-sm bg-brand font-display text-lg font-bold leading-none text-white">
-              SZ
-            </span>
             <span className="font-display text-xl font-bold uppercase tracking-wide text-white">
               Studio&apos;s Zuidpark
             </span>
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            Goed onderhouden pand met 8 studio&apos;s, 4 duplexen en 1 appartement, vlak bij
-            het Zuidpark in Gent.
+            Studio&apos;s, duplexen en een appartement te huur voor studenten, vlak bij het
+            Zuidpark in Gent.
           </p>
         </div>
 
         <nav aria-label="Footernavigatie">
-          <h2 className="display-title text-sm text-white">Wonen</h2>
+          <h2 className="display-title text-sm text-white">Te huur</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             {units.map((u) => (
               <li key={u.slug}>

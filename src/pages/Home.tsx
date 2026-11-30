@@ -26,21 +26,21 @@ export default function Home() {
         />
 
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
+          <Reveal className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
               Sint-Lievenspoortstraat · Gent
             </p>
-            <h1 className="display-title mt-4 text-5xl leading-[0.95] sm:text-6xl lg:text-7xl">
-              Wonen aan het Zuidpark
+            <h1 className="display-title mt-4 hyphens-auto break-words text-4xl leading-[0.98] sm:text-5xl lg:text-5xl xl:text-6xl">
+              Studentenwoningen aan het Zuidpark
             </h1>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-white/75">
-              Een goed onderhouden pand met{" "}
+              Wij verhuren aan studenten:{" "}
               <strong className="font-semibold text-white">8 studio&apos;s</strong>,{" "}
               <strong className="font-semibold text-white">4 duplexen</strong> en{" "}
-              <strong className="font-semibold text-white">1 appartement</strong>, nabij het
-              Zuidpark en op wandelafstand van het openbaar vervoer en het stadscentrum. Er is
-              ook een fietsenruimte voorzien in de garage. Perfect voor studenten en pas
-              afgestudeerden.
+              <strong className="font-semibold text-white">1 appartement</strong> in een goed
+              onderhouden pand nabij het Zuidpark, op wandelafstand van het openbaar vervoer,
+              de hogescholen en het stadscentrum. Er is ook een fietsenruimte in de garage.
+              Komt er een plek vrij, dan vind je ze hier.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
@@ -48,7 +48,7 @@ export default function Home() {
                 href="#aanbod"
                 className="rounded-sm bg-brand px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-brand-dark"
               >
-                Bekijk het aanbod
+                Bekijk wat vrijkomt
               </a>
               <a
                 href="#contact"
@@ -111,11 +111,16 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-              Het aanbod
+              Voor studenten
             </p>
             <h2 className="display-title mt-3 text-4xl text-ink sm:text-5xl">
-              Drie manieren om hier te wonen
+              Te huur voor studenten
             </h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft">
+              Komt er een plek vrij in het pand, dan verhuren we die aan studenten en pas
+              afgestudeerden. Hieronder vind je de studio&apos;s, duplexen en het appartement
+              die we verhuren.
+            </p>
           </Reveal>
 
           <div className="mt-12 grid gap-8 md:grid-cols-3">
